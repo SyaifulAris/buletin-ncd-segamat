@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Buletin NCD Segamat</title>
+<meta name="claude:search" content="Penjana buletin penyakit tidak berjangkit (NCD). Muat naik line listing diabetes, hipertensi, kolorektal, minda sihat atau saringan, pilih satu daripada 10 latar bergambar dalam versi gelap atau putih, sunting teks, tambah aktiviti dan poster hebahan, kemudian muat turun buletin A4 sebagai PowerPoint, PDF atau gambar.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Jana buletin penyakit tidak berjangkit daripada line listing. Data diproses dalam peranti sahaja.">
+<meta name="theme-color" content="#17100F">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Buletin NCD">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/ikon-192.png" type="image/png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header>
+  <div class="jenama"><img src="icons/ikon-192.png" alt="" width="38" height="38"><div><h1>Buletin NCD Segamat</h1><p id="status">Memuatkan…</p></div><button id="b-pasang" type="button" hidden>Pasang app</button></div>
+  <div class="eksport"><button id="b-ppt" type="button">PowerPoint</button><button id="b-pdf" type="button">PDF</button><button id="b-jpg" type="button">Gambar</button></div>
+</header>
+<nav aria-label="Menu utama">
+  <button data-tab="buletin" type="button">Buletin</button><button data-tab="latar" type="button">Latar</button><button data-tab="poster" type="button">Poster</button><button data-tab="aktiviti" type="button">Aktiviti</button><button data-tab="data" type="button">Kemas kini</button><button data-tab="tetapan" type="button">Tetapan</button>
+</nav>
+<div id="badan">
+  <aside>
+    <section id="t-latar" hidden><h2>Pilih latar</h2><p class="ket">Klik satu templat untuk menukar seluruh buletin, termasuk PowerPoint dan PDF.</p><div class="suis" role="group" aria-label="Warna latar"><button type="button" data-cerah="0">Latar gelap</button><button type="button" data-cerah="1">Latar putih</button></div><div id="senarai-tema"></div></section>
+    <section id="t-poster" hidden></section>
+    <section id="t-aktiviti" hidden></section>
+    <section id="t-data" hidden></section>
+    <section id="t-tetapan" hidden></section>
+    <section id="t-sunting" hidden></section>
+  </aside>
+  <main id="hal" aria-label="Pratonton buletin"></main>
+</div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="lib/read-excel-file.min.js" defer></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
