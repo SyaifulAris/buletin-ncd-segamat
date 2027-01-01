@@ -1,4 +1,4 @@
-import { TEMA, SENI, IMEJ, cariTema, semakImej, pasangImej, TIADA, GANTI, kanvas } from './tema.js';
+import { TEMA, SENI, failSeni, IMEJ, cariTema, semakImej, pasangImej, TIADA, GANTI, kanvas } from './tema.js';
 import { muatFon, keKanvas, kePDF } from './lukis.js';
 import { binaBuletin } from './halaman.js';
 import { BULAN, IND, KLINIK, CONTOH, senaraiKlinik, semakan, tempoh, ada, jum, jumT, kira, nom, f0 } from './model.js';
@@ -47,7 +47,7 @@ let kunciTema = '';
 async function pLatar() {
   $$('[data-cerah]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cerah === '1') === String(Z.cerah))); const k = [bln(), M.dijana, Z.cerah, JSON.stringify(Z.ov[bln()] || {}), Z.gambar.kulit?.length].join(), e = $('#senarai-tema');
   if (k === kunciTema && e.children.length) { $$('.tema').forEach(b => b.setAttribute('aria-pressed', b.dataset.tema === Z.tema)); return; } kunciTema = k;
-  e.innerHTML = TEMA.map(t => `<button type="button" class="tema" data-tema="${t.id}" aria-pressed="${t.id === Z.tema}"><canvas></canvas>${esc(t.nama)}</button>`).join('');
+  e.innerHTML = TEMA.map((t, i) => `${!i ? '<h3>Gambar foto</h3>' : !t.foto && TEMA[i - 1].foto ? '<h3>Ilustrasi 3D</h3>' : ''}<button type="button" class="tema" data-tema="${t.id}" aria-pressed="${t.id === Z.tema}"><canvas></canvas>${esc(t.nama)}</button>`).join('');
   for (const t of TEMA) { if (kunciTema !== k) return; const h = (await binaBuletin(bahan(cariTema(t.id, Z.cerah), { gambar: {}, poster: [], aktiviti: [], tet: { ...tet, sorok: [] } }))).hal[0], c = $(`[data-tema="${t.id}"] canvas`); if (c) await keKanvas(h, c, 300, 54); await new Promise(r => setTimeout(r)); }
 }
 // ---------- Poster ----------
@@ -110,7 +110,7 @@ function pSunting() {
   const h = B?.hal.find(x => x.id === pilih), e = $('#t-sunting'); if (!h) { e.innerHTML = ''; return; } const L = [...h.L.filter(o => o.id), ...(h.L.sunting || [])], kini = Z.gambar[h.id];
   e.innerHTML = `<h2>${esc(h.nama)}</h2>${h.aktiviti ? '<p class="ket">Teks dan gambar aktiviti diubah dalam tab Aktiviti.</p><button type="button" class="kedua" data-tab="aktiviti">Buka tab Aktiviti</button>' : ''}${L.length ? '<p class="ket">Ubah teks di bawah. Letak **dua bintang** untuk tebal. Saiz huruf mengecil sendiri supaya muat.</p>' : ''}${L.map((o, i) => `<label for="e-${i}">${/jalur|lima/.test(o.id) ? 'Senarai, dipisah dengan |' : 'Teks ' + (i + 1)}</label><textarea id="e-${i}" data-ov="${o.id}" rows="${Math.min(7, String(o.teks).split('\n').length + Math.floor(String(o.teks).length / 42))}">${esc(o.teks)}</textarea>`).join('')}
   <div class="baris"><button type="button" class="kedua" data-pg="${h.id}">Kongsi halaman ini sebagai gambar</button>${L.some(o => o.teks !== o.asal) ? '<button type="button" class="kedua" id="b-asal">Pulihkan teks asal</button>' : ''}<button type="button" class="kedua" data-tab="buletin">Selesai</button></div>
-  ${h.bolehGambar ? `<h3>Gambar halaman ini</h3><label class="pilih">${kini?.startsWith('data:') ? 'Tukar gambar sendiri' : 'Guna gambar sendiri'}<small>JPG atau PNG. Disimpan dalam peranti ini sahaja.</small><input type="file" accept="image/*" id="f-gambar" hidden></label><div class="galeri">${[['', 'Asal'], ['tiada', 'Tiada'], ...Object.entries(SENI)].map(([v, n]) => `<button type="button" class="gb" data-gb="${v}" aria-pressed="${(kini ?? '') === v}">${v && v !== 'tiada' ? `<img src="seni/${v}-g.webp" alt="" loading="lazy">` : `<i>${n}</i>`}<span>${n}</span></button>`).join('')}</div>` : ''}`;
+  ${h.bolehGambar ? `<h3>Gambar halaman ini</h3><label class="pilih">${kini?.startsWith('data:') ? 'Tukar gambar sendiri' : 'Guna gambar sendiri'}<small>JPG atau PNG. Disimpan dalam peranti ini sahaja.</small><input type="file" accept="image/*" id="f-gambar" hidden></label><div class="galeri">${[['', 'Asal'], ['tiada', 'Tiada'], ...Object.entries(SENI)].map(([v, n]) => `<button type="button" class="gb" data-gb="${v}" aria-pressed="${(kini ?? '') === v}">${v && v !== 'tiada' ? `<img src="${failSeni(v)}" alt="" loading="lazy">` : `<i>${n}</i>`}<span>${n}</span></button>`).join('')}</div>` : ''}`;
 }
 async function tukarGambar(id, v) { if (v) Z.gambar[id] = v; else delete Z.gambar[id]; kunciTema = ''; await simpanZ(); await bangun(); }
 async function segar(id) { B = await binaBuletin(bahan(tema())); const e = $(`.hal[data-id="${id}"] canvas`), h = B.hal.find(x => x.id === id); if (e && h) keKanvas(h, e, Math.max(420, e.clientWidth * Math.min(2, devicePixelRatio)), 110); }
